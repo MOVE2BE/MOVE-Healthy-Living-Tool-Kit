@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOVE – Healthy Living Toolkit</title>
+<style>
+  :root { --green:#2e7d32; --lime:#c6e03a; --dark:#1b2a1f; --bg:#f6f9ef; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--dark); line-height:1.5; }
+  header { background:var(--green); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; }
+  .logo { font-size:28px; font-weight:900; letter-spacing:2px; cursor:pointer; }
+  .logo span { color:var(--lime); }
+  .lang button { background:transparent; border:2px solid #fff; color:#fff; border-radius:20px; padding:4px 10px; margin-left:4px; font-weight:700; cursor:pointer; }
+  .lang button.active { background:var(--lime); border-color:var(--lime); color:var(--dark); }
+  main { max-width:900px; margin:0 auto; padding:20px; }
+  .hero { background:linear-gradient(135deg,var(--green),#558b2f); color:#fff; border-radius:20px; padding:28px 22px; margin-bottom:24px; }
+  .hero h1 { font-size:28px; line-height:1.2; margin-bottom:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:#fff; border-radius:18px; padding:20px; box-shadow:0 4px 14px rgba(0,0,0,.08); cursor:pointer; border-left:8px solid var(--lime); transition:transform .15s; }
+  .card:hover { transform:translateY(-3px); }
+  .icon { font-size:40px; }
+  .card h2 { font-size:20px; margin:6px 0; }
+  .page { display:none; }
+  .page.show { display:block; }
+  .back { background:var(--green); color:#fff; border:none; border-radius:20px; padding:8px 16px; font-weight:700; margin-bottom:16px; cursor:pointer; font-size:16px; }
+  #detail h1 { font-size:28px; margin:8px 0; }
+  .soon { margin-top:16px; padding:14px; background:#fff; border-radius:14px; border:2px dashed var(--lime); }
+  footer { text-align:center; font-size:13px; padding:24px; color:#567; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="go('home')">MO<span>V</span>E</div>
+  <div class="lang">
+    <button data-lang="nl">NL</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="es">ES</button>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="page">
+    <div class="hero">
+      <h1 data-t="welcome"></h1>
+      <p data-t="intro"></p>
+    </div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="detail" class="page">
+    <button class="back" onclick="go('home')" data-t="back"></button>
+    <div class="icon" id="d-icon"></div>
+    <h1 id="d-title"></h1>
+    <p id="d-text"></p>
+    <div class="soon" data-t="soon"></div>
+  </section>
+</main>
+
+<footer>MOVE – Move2Be vzw &amp; LAB Madrid · 2026–2027</footer>
+
+<script>
+const SECTIONS = [
+  { id:"nutrition", icon:"🥗", title:"Nutrition" },
+  { id:"recipes",   icon:"🍳", title:"Recipe World" },
+  { id:"move",      icon:"🏃", title:"Move More" },
+  { id:"week",      icon:"📅", title:"My Week" },
+  { id:"workers",   icon:"🤝", title:"Youth Workers" }
+];
+
+const T = {
+  nl: {
+    welcome:"Welkom bij MOVE!",
+    intro:"Jouw toolkit voor gezond eten, meer bewegen en een actieve levensstijl. Kies hieronder waar je wilt beginnen.",
+    back:"← Terug",
+    soon:"🚧 Deze pagina wordt binnenkort verder uitgewerkt.",
+    nutrition:"Ontdek gezonde keuzes, de Healthy Eating Plate en duurzaam eten.",
+    recipes:"Eenvoudige, gezonde en betaalbare recepten om zelf te maken.",
+    move:"Leuke bewegingskaarten en uitdagingen, alleen of in groep.",
+    week:"Een challenge van 7 dagen met kleine, haalbare opdrachten.",
+    workers:"Praktische activiteiten en tips om met jongeren aan de slag te gaan."
+  },
+  en: {
+    welcome:"Welcome to MOVE!",
+    intro:"Your toolkit for healthy eating, moving more and an active lifestyle. Choose where you want to start below.",
+    back:"← Back",
+    soon:"🚧 This page will be expanded soon.",
+    nutrition:"Discover healthy choices, the Healthy Eating Plate and sustainable food.",
+    recipes:"Simple, healthy and affordable recipes you can make yourself.",
+    move:"Fun movement cards and challenges, alone or in a group.",
+    week:"A 7-day challenge with small, achievable tasks.",
+    workers:"Practical activities and tips for working with young people."
+  },
+  es: {
+    welcome:"¡Bienvenido/a a MOVE!",
+    intro:"Tu toolkit para comer sano, moverte más y llevar una vida activa. Elige abajo por dónde quieres empezar.",
+    back:"← Volver",
+    soon:"🚧 Esta página estará disponible muy pronto.",
+    nutrition:"Descubre opciones saludables, el Plato para Comer Saludable y la alimentación sostenible.",
+    recipes:"Recetas sencillas, saludables y económicas para preparar tú mismo/a.",
+    move:"Tarjetas de movimiento y retos divertidos, solo o en grupo.",
+    week:"Un reto de 7 días con pequeñas tareas alcanzables.",
+    workers:"Actividades prácticas y consejos para trabajar con jóvenes."
+  }
+};
+
+let lang = "nl";
+try { lang = localStorage.getItem("move-lang") || "nl"; } catch(e) {}
+
+function go(id) { location.hash = id; }
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+  document.getElementById("cards").innerHTML = SECTIONS.map(s =>
+    `<div class="card" onclick="go('${s.id}')"><div class="icon">${s.icon}</div><h2>${s.title}</h2><p>${t[s.id]}</p></div>`
+  ).join("");
+
+  const page = location.hash.replace("#","") || "home";
+  const section = SECTIONS.find(s => s.id === page);
+  document.getElementById("home").classList.toggle("show", !section);
+  document.getElementById("detail").classList.toggle("show", !!section);
+  if (section) {
+    document.getElementById("d-icon").textContent = section.icon;
+    document.getElementById("d-title").textContent = section.title;
+    document.getElementById("d-text").textContent = t[section.id];
+  }
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem("move-lang", lang); } catch(e) {}
+  render();
+});
+
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
