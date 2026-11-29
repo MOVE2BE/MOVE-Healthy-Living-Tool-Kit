@@ -3,36 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>MOVE – Healthy Living Toolkit</title>
+<link rel="apple-touch-icon" href="IMG_6338.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --green:#2e7d32; --lime:#c6e03a; --dark:#1b2a1f; --bg:#f6f9ef; }
+  :root { --blue:#0140FF; --light:#AEC4FF; --pale:#EEF3FF; --ink:#0b1a4a; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--dark); line-height:1.5; }
-  header { background:var(--green); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; }
-  .logo { font-size:28px; font-weight:900; letter-spacing:2px; cursor:pointer; }
-  .logo span { color:var(--lime); }
-  .lang button { background:transparent; border:2px solid #fff; color:#fff; border-radius:20px; padding:4px 10px; margin-left:4px; font-weight:700; cursor:pointer; }
-  .lang button.active { background:var(--lime); border-color:var(--lime); color:var(--dark); }
+  body { font-family:"Nunito",system-ui,-apple-system,sans-serif; background:#fff; color:var(--ink); line-height:1.5; }
+  h1, h2, .hand { font-family:"Gochi Hand","Comic Sans MS",cursive; color:var(--blue); font-weight:400; }
+
+  /* Header */
+  header { background:#fff; padding:8px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; border-bottom:3px solid var(--light); }
+  .logo-small { width:110px; height:62px; overflow:hidden; cursor:pointer; }
+  .logo-small img { width:180px; margin-left:-36px; margin-top:-57px; display:block; }
+  .lang button { background:#fff; border:2.5px solid var(--blue); color:var(--blue); border-radius:20px; padding:4px 10px; margin-left:4px; font-family:"Nunito",sans-serif; font-weight:800; font-size:14px; cursor:pointer; }
+  .lang button.active { background:var(--blue); color:#fff; }
+
   main { max-width:900px; margin:0 auto; padding:20px; }
-  .hero { background:linear-gradient(135deg,var(--green),#558b2f); color:#fff; border-radius:20px; padding:28px 22px; margin-bottom:24px; }
-  .hero h1 { font-size:28px; line-height:1.2; margin-bottom:8px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .card { background:#fff; border-radius:18px; padding:20px; box-shadow:0 4px 14px rgba(0,0,0,.08); cursor:pointer; border-left:8px solid var(--lime); transition:transform .15s; }
-  .card:hover { transform:translateY(-3px); }
+
+  /* Welkomstgedeelte */
+  .hero { background:var(--pale); border-radius:28px; padding:24px 20px 28px; margin-bottom:28px; text-align:center; }
+  .logo-big { width:260px; height:146px; overflow:hidden; margin:0 auto 6px; }
+  .logo-big img { width:425px; margin-left:-85px; margin-top:-135px; display:block; mix-blend-mode:multiply; }
+  .hero h1 { font-size:36px; line-height:1.1; margin-bottom:8px; }
+  .hero p { font-size:17px; max-width:520px; margin:0 auto; }
+
+  /* Kaarten */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
+  .card { background:#fff; border:3px solid var(--blue); border-radius:24px; padding:20px; box-shadow:8px 8px 0 var(--light); cursor:pointer; transition:transform .15s, box-shadow .15s; }
+  .card:nth-child(odd) { transform:rotate(-0.8deg); }
+  .card:nth-child(even) { transform:rotate(0.8deg); }
+  .card:active, .card:hover { transform:translate(3px,3px) rotate(0deg); box-shadow:4px 4px 0 var(--light); }
   .icon { font-size:40px; }
-  .card h2 { font-size:20px; margin:6px 0; }
+  .card h2 { font-size:30px; margin:4px 0; }
+
+  /* Detailpagina */
   .page { display:none; }
   .page.show { display:block; }
-  .back { background:var(--green); color:#fff; border:none; border-radius:20px; padding:8px 16px; font-weight:700; margin-bottom:16px; cursor:pointer; font-size:16px; }
-  #detail h1 { font-size:28px; margin:8px 0; }
-  .soon { margin-top:16px; padding:14px; background:#fff; border-radius:14px; border:2px dashed var(--lime); }
-  footer { text-align:center; font-size:13px; padding:24px; color:#567; }
+  .back { background:var(--blue); color:#fff; border:none; border-radius:20px; padding:8px 18px; font-family:"Nunito",sans-serif; font-weight:800; font-size:16px; margin-bottom:18px; cursor:pointer; }
+  #detail h1 { font-size:40px; margin:6px 0; }
+  #d-text { font-size:17px; }
+  .soon { margin-top:20px; padding:16px; background:var(--pale); border-radius:18px; border:2.5px dashed var(--light); }
+
+  footer { text-align:center; font-size:13px; padding:28px 20px; color:#5a6a9a; }
+  .shadow-line { height:12px; width:70%; max-width:500px; margin:30px auto 0; background:var(--light); border-radius:50%; opacity:.6; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo" onclick="go('home')">MO<span>V</span>E</div>
+  <div class="logo-small" onclick="go('home')"><img src="IMG_6338.jpeg" alt="MOVE"></div>
   <div class="lang">
     <button data-lang="nl">NL</button>
     <button data-lang="en">EN</button>
@@ -43,10 +66,12 @@
 <main>
   <section id="home" class="page">
     <div class="hero">
+      <div class="logo-big"><img src="IMG_6338.jpeg" alt="MOVE logo"></div>
       <h1 data-t="welcome"></h1>
       <p data-t="intro"></p>
     </div>
     <div class="grid" id="cards"></div>
+    <div class="shadow-line"></div>
   </section>
 
   <section id="detail" class="page">
@@ -58,7 +83,7 @@
   </section>
 </main>
 
-<footer>MOVE – Move2Be vzw &amp; LAB Madrid · 2026–2027</footer>
+<footer>MOVE – Youth taking charge of nutrition &amp; active lifestyles<br>Move2Be vzw &amp; LAB Madrid · 2026–2027</footer>
 
 <script>
 const SECTIONS = [
