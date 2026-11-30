@@ -18,12 +18,13 @@
   :root { --blue:#0140FF; --light:#AEC4FF; --pale:#EEF3FF; --ink:#0b1a4a; --muted:#5a6a9a; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
-  body { font-family:"Nunito",system-ui,-apple-system,sans-serif; background:#fff; color:var(--ink); line-height:1.55; font-size:17px; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  body { font-family:"Nunito",system-ui,-apple-system,sans-serif; background:#fff; color:var(--ink); line-height:1.55; font-size:17px; padding-bottom:90px; }
   h1, h2, h3, .hand { font-family:"Gochi Hand","Comic Sans MS",cursive; color:var(--blue); font-weight:400; line-height:1.15; }
   button { font-family:inherit; }
 
   /* Header */
-  header { background:#fff; padding:6px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; border-bottom:3px solid var(--light); }
+  .topbar { position:sticky; top:0; z-index:20; background:#fff; border-bottom:3px solid var(--light); }
+  header { background:#fff; padding:6px 16px 2px; display:flex; justify-content:space-between; align-items:center; }
   .logo-small { height:54px; cursor:pointer; display:block; }
   .lang button { background:#fff; border:2.5px solid var(--blue); color:var(--blue); border-radius:20px; padding:4px 10px; margin-left:4px; font-weight:800; font-size:14px; cursor:pointer; }
   .lang button.active { background:var(--blue); color:#fff; }
@@ -31,7 +32,7 @@
   main { max-width:900px; margin:0 auto; padding:20px 18px; }
 
   /* Bottom navigation */
-  nav.bottom { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:3px solid var(--light); display:flex; justify-content:space-around; padding:6px 4px calc(6px + env(safe-area-inset-bottom)); z-index:20; }
+  nav.bottom { background:#fff; display:flex; justify-content:space-around; padding:2px 4px 6px; max-width:900px; margin:0 auto; }
   nav.bottom button { background:none; border:none; display:flex; flex-direction:column; align-items:center; font-size:11px; font-weight:800; color:var(--muted); padding:4px 6px; border-radius:14px; cursor:pointer; min-width:58px; }
   nav.bottom button span { font-size:24px; line-height:1.2; }
   nav.bottom button.active { color:var(--blue); background:var(--pale); }
@@ -142,6 +143,7 @@
 </head>
 <body>
 
+<div class="topbar">
 <header>
   <img class="logo-small" src="logo.png" alt="MOVE" onclick="go('home')">
   <div class="lang">
@@ -150,12 +152,12 @@
     <button data-lang="es">ES</button>
   </div>
 </header>
+<nav class="bottom" id="nav"></nav>
+</div>
 
 <main id="app"></main>
 
 <footer id="footer"></footer>
-
-<nav class="bottom" id="nav"></nav>
 
 <script src="content.js"></script>
 <script>
