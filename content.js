@@ -132,11 +132,21 @@ const UI = {
 };
 
 const SECTIONS = [
-  { id: "nutrition", icon: "🥗", title: "Nutrition", short: "Food" },
-  { id: "recipes",   icon: "🍳", title: "Recipe World", short: "Recipes" },
-  { id: "move",      icon: "🏃", title: "Move More", short: "Move" },
-  { id: "week",      icon: "📅", title: "My Week", short: "Week" },
-  { id: "workers",   icon: "🤝", title: "Youth Workers", short: "Workers" }
+  { id: "nutrition", icon: "🥗",
+    title: { nl: "Voeding", en: "Nutrition", es: "Nutrición" },
+    short: { nl: "Eten", en: "Food", es: "Comida" } },
+  { id: "recipes", icon: "🍳",
+    title: { nl: "Receptenwereld", en: "Recipe World", es: "Mundo de recetas" },
+    short: { nl: "Recepten", en: "Recipes", es: "Recetas" } },
+  { id: "move", icon: "🏃",
+    title: { nl: "Meer bewegen", en: "Move More", es: "Muévete más" },
+    short: { nl: "Bewegen", en: "Move", es: "Moverse" } },
+  { id: "week", icon: "📅",
+    title: { nl: "Mijn week", en: "My Week", es: "Mi semana" },
+    short: { nl: "Week", en: "Week", es: "Semana" } },
+  { id: "workers", icon: "🤝",
+    title: { nl: "Jeugdwerkers", en: "Youth Workers", es: "Monitores juveniles" },
+    short: { nl: "Jeugdwerk", en: "Workers", es: "Monitores" } }
 ];
 
 /* ---------------- NUTRITION ---------------- */
@@ -674,10 +684,10 @@ const WEEK = [
   { food: { nl: "Eet vandaag 2 porties fruit.", en: "Eat 2 portions of fruit today.", es: "Come hoy 2 raciones de fruta." },
     move: { nl: "Doe een dansbreak op 2 nummers.", en: "Do a dance break to 2 songs.", es: "Haz una pausa de baile con 2 canciones." } },
   { food: { nl: "Vul de helft van je avondbord met groenten.", en: "Fill half your dinner plate with vegetables.", es: "Llena la mitad de tu plato de la cena con verduras." },
-    move: { nl: "Doe de 7-minuten workout uit Move More.", en: "Do the 7-minute workout from Move More.", es: "Haz el entreno de 7 minutos de Move More." } },
+    move: { nl: "Doe de 7-minuten workout uit Meer bewegen.", en: "Do the 7-minute workout from Move More.", es: "Haz el entreno de 7 minutos de Muévete más." } },
   { food: { nl: "Lees het etiket van je favoriete snack. Hoeveel suikerklontjes zitten erin?", en: "Read the label of your favourite snack. How many sugar cubes are in it?", es: "Lee la etiqueta de tu snack favorito. ¿Cuántos terrones de azúcar lleva?" },
     move: { nl: "Ga te voet of met de fiets naar school, werk of een vriend(in).", en: "Walk or cycle to school, work or a friend.", es: "Ve andando o en bici a clase, al trabajo o a ver a un/a amigo/a." } },
-  { food: { nl: "Kook een recept uit Recipe World, alleen of samen.", en: "Cook a recipe from Recipe World, alone or together.", es: "Cocina una receta de Recipe World, solo/a o en compañía." },
+  { food: { nl: "Kook een recept uit de Receptenwereld, alleen of samen.", en: "Cook a recipe from Recipe World, alone or together.", es: "Cocina una receta del Mundo de recetas, solo/a o en compañía." },
     move: { nl: "Doe een spel of sport in groep van minstens 30 minuten.", en: "Play a game or sport in a group for at least 30 minutes.", es: "Haz un juego o deporte en grupo durante al menos 30 minutos." } },
   { food: { nl: "Eet één maaltijd helemaal zonder scherm en proef bewust.", en: "Eat one meal completely without a screen and really taste it.", es: "Haz una comida sin ninguna pantalla y saborea de verdad." },
     move: { nl: "Bedenk zelf een beweegchallenge en daag een vriend(in) uit.", en: "Invent your own movement challenge and challenge a friend.", es: "Inventa tu propio reto de movimiento y desafía a un/a amigo/a." } }
@@ -709,12 +719,12 @@ const ACTIVITIES = [
     goal: { nl: "De Healthy Eating Plate leren kennen op een speelse manier.", en: "Get to know the Healthy Eating Plate in a playful way.", es: "Conocer el Plato para Comer Saludable de forma lúdica." },
     dur: { nl: "45 min", en: "45 min", es: "45 min" }, size: { nl: "4 tot 25", en: "4 to 25", es: "4 a 25" },
     mat: { nl: "Papieren borden, reclamefolders van supermarkten, scharen, lijm, stiften", en: "Paper plates, supermarket flyers, scissors, glue, markers", es: "Platos de papel, folletos de supermercado, tijeras, pegamento, rotuladores" },
-    steps: { nl: ["Toon de Healthy Eating Plate in deze app (Nutrition).", "Elke jongere knipt uit folders een maaltijd en kleeft die op een bord.", "In duo's: vergelijk je bord met de Healthy Eating Plate. Wat zou je wisselen?", "Bonus: maak samen een boodschappenlijst voor een gezonde maaltijd binnen een budget."], en: ["Show the Healthy Eating Plate in this app (Nutrition).", "Each young person cuts a meal out of flyers and sticks it on a plate.", "In pairs: compare your plate with the Healthy Eating Plate. What would you swap?", "Bonus: make a shopping list together for a healthy meal on a budget."], es: ["Muestra el Plato para Comer Saludable en esta app (Nutrition).", "Cada joven recorta una comida de los folletos y la pega en un plato.", "Por parejas: comparad vuestro plato con el Plato para Comer Saludable. ¿Qué cambiaríais?", "Extra: haced juntos una lista de la compra para una comida sana con presupuesto."] } },
+    steps: { nl: ["Toon de Healthy Eating Plate in deze app (Voeding).", "Elke jongere knipt uit folders een maaltijd en kleeft die op een bord.", "In duo's: vergelijk je bord met de Healthy Eating Plate. Wat zou je wisselen?", "Bonus: maak samen een boodschappenlijst voor een gezonde maaltijd binnen een budget."], en: ["Show the Healthy Eating Plate in this app (Nutrition).", "Each young person cuts a meal out of flyers and sticks it on a plate.", "In pairs: compare your plate with the Healthy Eating Plate. What would you swap?", "Bonus: make a shopping list together for a healthy meal on a budget."], es: ["Muestra el Plato para Comer Saludable en esta app (Nutrición).", "Cada joven recorta una comida de los folletos y la pega en un plato.", "Por parejas: comparad vuestro plato con el Plato para Comer Saludable. ¿Qué cambiaríais?", "Extra: haced juntos una lista de la compra para una comida sana con presupuesto."] } },
   { icon: "🕵️",
     title: { nl: "Fake food news detective", en: "Fake food news detective", es: "Detective de bulos alimentarios" },
     goal: { nl: "Kritisch leren kijken naar voedingsinformatie op sociale media.", en: "Learn to look critically at food information on social media.", es: "Aprender a mirar con espíritu crítico la información sobre alimentación en redes sociales." },
     dur: { nl: "45 min", en: "45 min", es: "45 min" }, size: { nl: "4 tot 25", en: "4 to 25", es: "4 a 25" },
-    mat: { nl: "Smartphones of screenshots van posts over voeding, de checklist uit Nutrition", en: "Smartphones or screenshots of food posts, the checklist from Nutrition", es: "Móviles o capturas de publicaciones sobre comida, la lista de Nutrition" },
+    mat: { nl: "Smartphones of screenshots van posts over voeding, de checklist uit Voeding", en: "Smartphones or screenshots of food posts, the checklist from Nutrition", es: "Móviles o capturas de publicaciones sobre comida, la lista de Nutrición" },
     steps: { nl: ["Verzamel vooraf 6 tot 10 posts: sommige kloppen, andere niet.", "Groepjes beoordelen elke post met de checklist 'Fake food news herkennen'.", "Elk groepje geeft een score: betrouwbaar, twijfel of fake.", "Bespreek samen en laat de jongeren zelf de 'red flags' benoemen."], en: ["Collect 6 to 10 posts beforehand: some correct, some not.", "Groups assess each post with the checklist 'Spotting fake food news'.", "Each group gives a score: reliable, doubtful or fake.", "Discuss together and let the young people name the red flags themselves."], es: ["Reúne antes de 6 a 10 publicaciones: algunas ciertas y otras no.", "Los grupos evalúan cada publicación con la lista 'Detectar bulos sobre alimentación'.", "Cada grupo da una nota: fiable, dudoso o bulo.", "Comentadlo juntos y deja que los jóvenes señalen ellos mismos las señales de alarma."] } },
   { icon: "🎯",
     title: { nl: "Beweegbingo", en: "Movement bingo", es: "Bingo de movimiento" },
@@ -726,14 +736,14 @@ const ACTIVITIES = [
     title: { nl: "Kookworkshop met budget", en: "Cooking on a budget workshop", es: "Taller de cocina con presupuesto" },
     goal: { nl: "Ervaren dat gezond koken goedkoop, snel en leuk kan zijn.", en: "Experience that healthy cooking can be cheap, quick and fun.", es: "Comprobar que cocinar sano puede ser barato, rápido y divertido." },
     dur: { nl: "1,5 tot 2 uur", en: "1.5 to 2 hours", es: "1,5 a 2 horas" }, size: { nl: "6 tot 16", en: "6 to 16", es: "6 a 16" },
-    mat: { nl: "Keuken of kookvuurtjes, ingrediënten voor 2 of 3 recepten uit Recipe World", en: "Kitchen or portable hobs, ingredients for 2 or 3 recipes from Recipe World", es: "Cocina o placas portátiles, ingredientes para 2 o 3 recetas de Recipe World" },
-    steps: { nl: ["Laat de groep zelf 2 of 3 recepten kiezen in Recipe World.", "Geef een budget per persoon en laat hen een boodschappenlijst maken.", "Kook in kleine teams. Let op hygiëne, messen en hete pannen.", "Eet samen aan tafel en bespreek: wat zou je thuis opnieuw maken?"], en: ["Let the group choose 2 or 3 recipes in Recipe World.", "Set a budget per person and let them write a shopping list.", "Cook in small teams. Mind hygiene, knives and hot pans.", "Eat together at the table and discuss: what would you make again at home?"], es: ["Que el grupo elija 2 o 3 recetas en Recipe World.", "Fija un presupuesto por persona y que hagan la lista de la compra.", "Cocinad en equipos pequeños. Cuidado con la higiene, los cuchillos y las ollas calientes.", "Comed juntos en la mesa y comentad: ¿qué volveríais a cocinar en casa?"] } },
+    mat: { nl: "Keuken of kookvuurtjes, ingrediënten voor 2 of 3 recepten uit de Receptenwereld", en: "Kitchen or portable hobs, ingredients for 2 or 3 recipes from Recipe World", es: "Cocina o placas portátiles, ingredientes para 2 o 3 recetas del Mundo de recetas" },
+    steps: { nl: ["Laat de groep zelf 2 of 3 recepten kiezen in de Receptenwereld.", "Geef een budget per persoon en laat hen een boodschappenlijst maken.", "Kook in kleine teams. Let op hygiëne, messen en hete pannen.", "Eet samen aan tafel en bespreek: wat zou je thuis opnieuw maken?"], en: ["Let the group choose 2 or 3 recipes in Recipe World.", "Set a budget per person and let them write a shopping list.", "Cook in small teams. Mind hygiene, knives and hot pans.", "Eat together at the table and discuss: what would you make again at home?"], es: ["Que el grupo elija 2 o 3 recetas en el Mundo de recetas.", "Fija un presupuesto por persona y que hagan la lista de la compra.", "Cocinad en equipos pequeños. Cuidado con la higiene, los cuchillos y las ollas calientes.", "Comed juntos en la mesa y comentad: ¿qué volveríais a cocinar en casa?"] } },
   { icon: "📅",
     title: { nl: "MOVE-week in groep", en: "MOVE week as a group", es: "Semana MOVE en grupo" },
     goal: { nl: "Samen een week kleine gezonde gewoontes uitproberen.", en: "Try out small healthy habits together for a week.", es: "Probar juntos pequeños hábitos saludables durante una semana." },
     dur: { nl: "1 week, 10 min per dag", en: "1 week, 10 min a day", es: "1 semana, 10 min al día" }, size: { nl: "Elke groep", en: "Any group", es: "Cualquier grupo" },
     mat: { nl: "Smartphones met deze app, een groot blad om de groepsscore bij te houden", en: "Smartphones with this app, a large sheet to keep the group score", es: "Móviles con esta app, una hoja grande para el marcador del grupo" },
-    steps: { nl: ["Start samen met de challenge in 'My Week'.", "Elke dag een kort check-in moment: wie lukte het? Wat was moeilijk?", "Hou een groepsscore bij, geen individuele ranking.", "Sluit af met een feestje: een gezonde snack die de groep zelf maakt."], en: ["Start the challenge in 'My Week' together.", "Have a short check-in every day: who managed it? What was hard?", "Keep a group score, not an individual ranking.", "Finish with a celebration: a healthy snack the group makes themselves."], es: ["Empezad juntos el reto de 'My Week'.", "Haced cada día un breve momento de puesta en común: ¿quién lo consiguió? ¿Qué fue difícil?", "Llevad una puntuación de grupo, no un ranking individual.", "Terminad con una fiesta: un snack saludable que prepare el propio grupo."] } }
+    steps: { nl: ["Start samen met de challenge in 'Mijn week'.", "Elke dag een kort check-in moment: wie lukte het? Wat was moeilijk?", "Hou een groepsscore bij, geen individuele ranking.", "Sluit af met een feestje: een gezonde snack die de groep zelf maakt."], en: ["Start the challenge in 'My Week' together.", "Have a short check-in every day: who managed it? What was hard?", "Keep a group score, not an individual ranking.", "Finish with a celebration: a healthy snack the group makes themselves."], es: ["Empezad juntos el reto de 'Mi semana'.", "Haced cada día un breve momento de puesta en común: ¿quién lo consiguió? ¿Qué fue difícil?", "Llevad una puntuación de grupo, no un ranking individual.", "Terminad con una fiesta: un snack saludable que prepare el propio grupo."] } }
 ];
 
 const TALK_TIPS = {

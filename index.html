@@ -174,6 +174,7 @@ const L = obj => (obj && (obj[lang] || obj.nl)) || "";
 const app = document.getElementById("app");
 function go(id) { location.hash = id; }
 
+const secTitle = id => L(SECTIONS.find(s => s.id === id).title);
 const backBtn = target => `<button class="back" onclick="go('${target || "home"}')">${t("back")}</button>`;
 const pageHead = (icon, title, text) => `${backBtn()}<div class="pagehead"><div class="icon">${icon}</div><h1>${title}</h1>${text ? `<p>${text}</p>` : ""}</div>`;
 const list = arr => `<ul class="dots">${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
@@ -189,7 +190,7 @@ function pageHome() {
       <p>${t("intro")}</p>
     </div>
     <div class="grid">
-      ${SECTIONS.map(s => `<div class="card" onclick="go('${s.id}')"><div class="icon">${s.icon}</div><h2>${s.title}</h2><p>${t(s.id)}</p></div>`).join("")}
+      ${SECTIONS.map(s => `<div class="card" onclick="go('${s.id}')"><div class="icon">${s.icon}</div><h2>${L(s.title)}</h2><p>${t(s.id)}</p></div>`).join("")}
     </div>
     <div class="shadow-line"></div>`;
 }
@@ -210,7 +211,7 @@ function pageNutrition() {
           <div class="plate-list">${plate.map(p => `<div><b>${p[0]}:</b> ${p[1]}</div>`).join("")}</div>` : list(L(n.points))}
       </div>
     </details>`).join("");
-  return `${pageHead("🥗", "Nutrition", t("nutrition"))}${topics}
+  return `${pageHead("🥗", secTitle("nutrition"), t("nutrition"))}${topics}
     <div class="quiz" id="quiz"></div>`;
 }
 
@@ -254,7 +255,7 @@ let recipeFilter = "all";
 function pageRecipes() {
   const cats = ["all", "breakfast", "lunch", "dinner", "snack"];
   const items = RECIPES.map((r, i) => ({ r, i })).filter(x => recipeFilter === "all" || x.r.cat === recipeFilter);
-  return `${pageHead("🍳", "Recipe World", t("recipes"))}
+  return `${pageHead("🍳", secTitle("recipes"), t("recipes"))}
     <div class="chips">${cats.map(c => `<button class="chip ${c === recipeFilter ? "active" : ""}" onclick="recipeFilter='${c}';render()">${t(c)}</button>`).join("")}</div>
     <div class="rgrid">
       ${items.map(({ r, i }) => `
@@ -295,7 +296,7 @@ let moveFilter = "all";
 function pageMove() {
   const f = moveFilter;
   const items = MOVES.map((m, i) => ({ m, i })).filter(x => f === "all" || x.m.who === f || x.m.who === "both");
-  return `${pageHead("🏃", "Move More", MOVE_INTRO[lang])}
+  return `${pageHead("🏃", secTitle("move"), MOVE_INTRO[lang])}
     <button class="main-btn" onclick="randomMove()">${t("randomBtn")}</button>
     <div class="chips" style="margin-top:18px">
       ${["all", "solo", "group"].map(c => `<button class="chip ${c === f ? "active" : ""}" onclick="moveFilter='${c}';render()">${t(c)}</button>`).join("")}
@@ -328,7 +329,7 @@ function pageWeek() {
   const total = WEEK.length * 2;
   const count = Object.values(done).filter(Boolean).length;
   const pct = Math.round(count / total * 100);
-  return `${pageHead("📅", "My Week", t("weekIntro"))}
+  return `${pageHead("📅", secTitle("week"), t("weekIntro"))}
     <p><b>${t("progress")}: ${count} / ${total}</b></p>
     <div class="progress"><div style="width:${pct}%"></div></div>
     ${count === total ? `<div class="done-msg">${t("weekDone")}</div>` : ""}
@@ -358,7 +359,7 @@ function resetWeek() {
 
 /* Jeugdwerkers */
 function pageWorkers() {
-  return `${pageHead("🤝", "Youth Workers", WORKERS_INTRO[lang])}
+  return `${pageHead("🤝", secTitle("workers"), WORKERS_INTRO[lang])}
     <h2 class="section-title">${t("activities")}</h2>
     ${ACTIVITIES.map(a => `
       <details>
@@ -379,7 +380,7 @@ function pageWorkers() {
 
 function renderNav(page) {
   const active = page.startsWith("recipe") ? "recipes" : page;
-  const items = [{ id: "home", icon: "🏠", title: t("home") }].concat(SECTIONS.map(s => ({ id: s.id, icon: s.icon, title: s.short })));
+  const items = [{ id: "home", icon: "🏠", title: t("home") }].concat(SECTIONS.map(s => ({ id: s.id, icon: s.icon, title: L(s.short) })));
   document.getElementById("nav").innerHTML = items.map(s =>
     `<button class="${s.id === active ? "active" : ""}" onclick="go('${s.id}')"><span>${s.icon}</span>${s.title}</button>`).join("");
 }
